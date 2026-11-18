@@ -1,0 +1,19 @@
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+
+# Environnement virtuel
+venv/
+.venv/
+
+# Base de données locale
+*.db
+*.sqlite
+*.sqlite3
+
+# Fichiers confidentiels
+.env
+
+# Fichiers système
+.DS_Store
+Thumbs.db

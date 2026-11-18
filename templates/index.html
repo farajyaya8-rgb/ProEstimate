@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <!-- Configuration de la page -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord - ESTIMPRO</title>
+
+    <!-- Charger le CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <header class="header">
+
+        <div class="logo">
+            <span class="logo-icon">E</span>
+            <div>
+                <h1>ProEstimate</h1>
+                <p>Gestion des estimations</p>
+            </div>
+        </div>
+
+        <!-- Chaque lien ouvre une page différente -->
+        <nav class="navigation">
+            <a href="{{ url_for('accueil') }}" class="nav-link active">Tableau de bord</a>
+            <a href="{{ url_for('nouvelle_estimation') }}" class="nav-link">Nouvelle estimation</a>
+            <a href="{{ url_for('historique') }}" class="nav-link">Historique</a>
+        </nav>
+
+        <div class="user-info">
+            <span class="user-avatar">A</span>
+            <span>Administrateur</span>
+        </div>
+
+    </header>
+
+
+    <!-- Contenu du tableau de bord -->
+    <main class="main-content">
+
+        <section class="page-heading">
+            <div>
+                <h2>Tableau de bord</h2>
+                <p>Bienvenue sur votre espace de gestion des estimations.</p>
+            </div>
+
+            <a href="{{ url_for('nouvelle_estimation') }}" class="primary-button">
+                + Nouvelle estimation
+            </a>
+        </section>
+
+
+        <!-- Statistiques -->
+        <section class="statistics">
+
+            <div class="stat-card">
+                <p class="stat-label">Estimations réalisées</p>
+                <h3>{{ parties|length }}</h3>
+                <span>Total des opérations</span>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Poids total</p>
+                <h3>{{ poids_total|round(2) }} kg</h3>
+                <span>Poids cumulé</span>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Coût total</p>
+                <h3>{{ "{:,.0f}".format(cout_total).replace(",", " ") }} FCFA</h3>
+                <span>Valeur estimée</span>
+            </div>
+
+        </section>
+
+
+        <!-- Dernières estimations -->
+        <section class="table-section">
+
+            <div class="table-heading">
+                <div>
+                    <h3>Dernières estimations</h3>
+                    <p>Consultez vos opérations récentes.</p>
+                </div>
+
+                <a href="{{ url_for('historique') }}" class="secondary-button">
+                    Voir tout
+                </a>
+            </div>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Quantité</th>
+                            <th>Poids</th>
+                            <th>Coût</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for partie in parties[:5] %}
+                        <tr>
+                            <td>{{ partie[1] }}</td>
+                            <td>{{ partie[2] }}</td>
+                            <td>{{ partie[5]|round(2) }} kg</td>
+                            <td>{{ "{:,.0f}".format(partie[6]).replace(",", " ") }} FCFA</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="empty-message">
+                                Aucune estimation enregistrée.
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Modifier une estimation - VALOREM</title>
+
+    <!-- Connexion au fichier CSS principal -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- En-tête de navigation -->
+    <header class="header">
+
+        <div class="logo">
+            <div class="logo-icon">V</div>
+            <span>VALOREM</span>
+        </div>
+
+        <nav class="navigation">
+
+            <a href="{{ url_for('accueil') }}" class="nav-link">
+                Tableau de bord
+            </a>
+
+            <a href="{{ url_for('nouvelle_estimation') }}" class="nav-link">
+                Nouvelle estimation
+            </a>
+
+            <a href="{{ url_for('historique') }}" class="nav-link active">
+                Historique
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+
+        <div class="page-heading">
+            <div>
+                <h1>Modifier une estimation</h1>
+                <p>Modifiez les informations de votre estimation.</p>
+            </div>
+        </div>
+
+        <!-- Formulaire de modification -->
+        <section class="form-section">
+
+            <form action="{{ url_for('modifier', id_partie=partie[0]) }}"
+                  method="POST"
+                  class="estimate-form">
+
+                <!-- Nom de l'élément -->
+                <div class="form-group">
+                    <label for="nom">Nom de l'élément</label>
+
+                    <input
+                        type="text"
+                        id="nom"
+                        name="nom"
+                        value="{{ partie[1] }}"
+                        required
+                    >
+                </div>
+
+                <!-- Quantité -->
+                <div class="form-group">
+                    <label for="quantite">Quantité</label>
+
+                    <input
+                        type="number"
+                        id="quantite"
+                        name="quantite"
+                        value="{{ partie[2] }}"
+                        min="0.000001"
+                        step="any"
+                        required
+                    >
+                </div>
+
+                <!-- Poids unitaire -->
+                <div class="form-group">
+                    <label for="poids_unitaire">Poids unitaire (kg)</label>
+
+                    <input
+                        type="number"
+                        id="poids_unitaire"
+                        name="poids_unitaire"
+                        value="{{ partie[3] }}"
+                        min="0"
+                        step="any"
+                        required
+                    >
+                </div>
+
+                <!-- Prix unitaire -->
+                <div class="form-group">
+                    <label for="prix_unitaire">Prix unitaire (FCFA)</label>
+
+                    <input
+                        type="number"
+                        id="prix_unitaire"
+                        name="prix_unitaire"
+                        value="{{ partie[4] }}"
+                        min="0"
+                        step="any"
+                        required
+                    >
+                </div>
+
+                <!-- Boutons -->
+                <div class="form-actions">
+
+                    <button type="submit" class="primary-button">
+                        Enregistrer les modifications
+                    </button>
+
+                    <a href="{{ url_for('historique') }}"
+                       class="secondary-button">
+                        Annuler
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Connexion au JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

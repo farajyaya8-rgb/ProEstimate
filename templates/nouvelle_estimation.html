@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <!-- Configuration de la page -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nouvelle estimation - ProEstimate</title>
+
+    <!-- Charger le CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Barre de navigation -->
+    <header class="header">
+
+        <div class="logo">
+            <span class="logo-icon">E</span>
+            <div>
+                <h1>ProEstimate</h1>
+                <p>Gestion des estimations</p>
+            </div>
+        </div>
+
+        <nav class="navigation">
+            <a href="{{ url_for('accueil') }}" class="nav-link">Tableau de bord</a>
+            <a href="{{ url_for('nouvelle_estimation') }}" class="nav-link active">Nouvelle estimation</a>
+            <a href="{{ url_for('historique') }}" class="nav-link">Historique</a>
+        </nav>
+
+        <div class="user-info">
+            <span class="user-avatar">A</span>
+            <span>Administrateur</span>
+        </div>
+
+    </header>
+
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+
+        <section class="page-heading">
+            <div>
+                <h2>Nouvelle estimation</h2>
+                <p>Renseignez les caractéristiques de votre pièce.</p>
+            </div>
+        </section>
+
+
+        <!-- Formulaire -->
+        <section class="form-section">
+
+            <div class="table-heading">
+                <div>
+                    <h3>Informations de la pièce</h3>
+                    <p>Remplissez les champs suivants pour effectuer votre estimation.</p>
+                </div>
+            </div>
+
+            <form action="{{ url_for('ajouter') }}" method="POST" class="estimate-form">
+
+                <div class="form-group">
+                    <label for="nom">Nom de la pièce</label>
+                    <input type="text" id="nom" name="nom"
+                           placeholder="Exemple : Barre métallique" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantite">Quantité</label>
+                    <input type="number" id="quantite" name="quantite"
+                           min="0.01" step="any" placeholder="Exemple : 10" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="poids_unitaire">Poids unitaire (kg)</label>
+                    <input type="number" id="poids_unitaire" name="poids_unitaire"
+                           min="0" step="any" placeholder="Exemple : 2.5" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="prix_unitaire">Prix unitaire (FCFA)</label>
+                    <input type="number" id="prix_unitaire" name="prix_unitaire"
+                           min="0" step="any" placeholder="Exemple : 1500" required>
+                </div>
+
+                <button type="submit" class="primary-button">
+                    Enregistrer l'estimation
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

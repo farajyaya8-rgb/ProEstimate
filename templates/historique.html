@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Adapter la page aux écrans -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Historique - VALOREM</title>
+
+    <!-- Connexion au fichier CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- En-tête et navigation -->
+    <header class="header">
+
+        <div class="logo">
+            <div class="logo-icon">V</div>
+            <span>VALOREM</span>
+        </div>
+
+        <nav class="navigation">
+
+            <!-- Tableau de bord -->
+            <a href="{{ url_for('accueil') }}" class="nav-link">
+                Tableau de bord
+            </a>
+
+            <!-- Nouvelle estimation -->
+            <a href="{{ url_for('nouvelle_estimation') }}" class="nav-link">
+                Nouvelle estimation
+            </a>
+
+            <!-- Historique -->
+            <a href="{{ url_for('historique') }}" class="nav-link active">
+                Historique
+            </a>
+
+        </nav>
+
+    </header>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+
+        <!-- Titre de la page -->
+        <div class="page-heading">
+
+            <div>
+                <h1>Historique des estimations</h1>
+                <p>Consultez et gérez vos estimations enregistrées.</p>
+            </div>
+
+        </div>
+
+        <!-- En-tête du tableau et bouton de suppression globale -->
+        <div class="table-heading">
+
+            <h2>Liste des estimations</h2>
+
+            <!-- Formulaire pour vider tout l'historique -->
+            <form action="{{ url_for('vider') }}"
+                  method="POST"
+                  onsubmit="return confirm('Attention ! Voulez-vous vraiment supprimer toutes les estimations ? Cette action est irréversible.');">
+
+                <button type="submit"
+                        class="delete-all-button"
+                        {% if not parties %}disabled{% endif %}>
+
+                    Vider tout l'historique
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Tableau des estimations -->
+        <section class="table-section">
+
+            <div class="table-container">
+
+                <table>
+
+                    <!-- En-tête du tableau -->
+                    <thead>
+
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Quantité</th>
+                            <th>Poids unitaire</th>
+                            <th>Prix unitaire</th>
+                            <th>Poids total</th>
+                            <th>Coût total</th>
+                            <th>Actions</th>
+                        </tr>
+
+                    </thead>
+
+                    <!-- Corps du tableau -->
+                    <tbody>
+
+                        {% for partie in parties %}
+
+                        <tr>
+
+                            <!-- Identifiant -->
+                            <td>{{ partie[0] }}</td>
+
+                            <!-- Nom -->
+                            <td>{{ partie[1] }}</td>
+
+                            <!-- Quantité -->
+                            <td>{{ partie[2] }}</td>
+
+                            <!-- Poids unitaire -->
+                            <td>{{ partie[3] }}</td>
+
+                            <!-- Prix unitaire -->
+                            <td>{{ partie[4] }}</td>
+
+                            <!-- Poids total -->
+                            <td>{{ partie[5] }}</td>
+
+                            <!-- Coût total -->
+                            <td>{{ partie[6] }}</td>
+
+                            <!-- Actions -->
+                            <td>
+
+                                <!-- Bouton Modifier -->
+                                <a href="{{ url_for('modifier', id_partie=partie[0]) }}"
+                                   class="edit-button">
+
+                                    Modifier
+
+                                </a>
+
+                                <!-- Bouton Supprimer -->
+                                <form action="{{ url_for('supprimer', id_partie=partie[0]) }}"
+                                      method="POST"
+                                      onsubmit="return confirm('Voulez-vous vraiment supprimer cette estimation ?');">
+
+                                    <button type="submit" class="delete-button">
+
+                                        Supprimer
+
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <!-- Message si aucune estimation n'existe -->
+                        <tr>
+
+                            <td colspan="8" style="text-align: center;">
+
+                                Aucune estimation enregistrée pour le moment.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Connexion au fichier JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
